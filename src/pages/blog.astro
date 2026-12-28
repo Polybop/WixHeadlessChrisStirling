@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getPosts, coverUrl } from '../lib/wix.mjs';
+import { getPosts, coverUrl, sized } from '../lib/wix.mjs';
 const posts = await getPosts();
 const gradients = [
   'linear-gradient(135deg,#16808E,#14304A)',
@@ -48,7 +48,7 @@ const blogLd = {
       {posts.length === 0 && <p class="prose">No posts yet — check back soon.</p>}
       <div class="feature-list">
         {posts.map((p, i) => {
-          const cov = coverUrl(p);
+          const cov = sized(coverUrl(p), 760, 560);
           const flip = i % 2 === 1;
           const grad = gradients[i % gradients.length];
           return (

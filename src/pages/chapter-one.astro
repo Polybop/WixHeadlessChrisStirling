@@ -3,7 +3,7 @@
 // One goal: email signup -> MailerLite Newsletter group -> Chapter One PDF automation.
 // Intentionally does NOT use Base.astro (no nav/footer distractions).
 const cover = "https://static.wixstatic.com/media/5609ea_65bb8f67ff414550b698bf2dcfbd0324~mv2.png/v1/fill/w_440,h_700,al_c,q_90,enc_auto/Promo1%20Book%20Cover.png";
-const ogImage = "https://static.wixstatic.com/media/5609ea_65bb8f67ff414550b698bf2dcfbd0324~mv2.png/v1/fill/w_1200,h_630,al_c,q_85,enc_auto/cover.png";
+const ogImage = "https://static.wixstatic.com/media/5609ea_65bb8f67ff414550b698bf2dcfbd0324~mv2.png/v1/fill/w_1200,h_630,al_c,q_80,enc_jpg/cover.jpg";
 const title = "Read Chapter One Free — Crimson Cross: Azure Waves | Chris Stirling";
 const description = "Get the first chapter of Crimson Cross: Azure Waves free as a PDF. Charleston burns, a family falls, and sixteen-year-old Samuel Drayton is cast into the lawless waters of the Caribbean.";
 const canonical = "https://www.chrisstirling.com/chapter-one";
@@ -69,12 +69,23 @@ const bookLd = { "@context": "https://schema.org", "@type": "Book", "name": "Cri
     .backlink{text-align:center;padding:0 28px 34px;font-size:13.5px;color:var(--muted)}
     .backlink a{color:var(--teal-d);font-weight:600}
     @media(max-width:820px){
-      .land{grid-template-columns:1fr;gap:34px;text-align:center}
-      .cover{order:-1} .cover img{width:210px}
+      main{padding:14px 20px 36px}
+      .land{grid-template-columns:minmax(0,1fr);gap:20px;text-align:center}
+      .cover{order:-1} .cover img{width:130px} .cover .tag{font-size:10px;padding:5px 8px}
       h1{font-size:34px} h1 .sub{font-size:20px}
       .lede{margin-left:auto;margin-right:auto}
       .capture{margin:0 auto}
       .success{text-align:center}
+    }
+    @media(max-width:520px){
+      .top{padding:14px 20px 10px}
+      .cover img{width:104px} .cover .tag{top:-22px;right:-24px}
+      h1{font-size:30px}
+      .eyebrow{font-size:11px;letter-spacing:.12em;margin-bottom:8px}
+      .lede{font-size:16px;margin:12px auto 18px}
+      .field{flex-direction:column}
+      .field input{flex:none;width:100%;font-size:16px}
+      .field .btn-crimson{width:100%}
     }
   </style>
 </head>
@@ -96,7 +107,7 @@ const bookLd = { "@context": "https://schema.org", "@type": "Book", "name": "Cri
             <div class="k">Where should I send it?</div>
             <div class="s">Chapter One arrives in your inbox as a PDF, plus the occasional letter from the writing desk.</div>
             <form class="field" id="signup">
-              <input type="email" id="email" placeholder="you@email.com" required autocomplete="email" />
+              <input type="email" id="email" placeholder="you@email.com" aria-label="Email address" required autocomplete="email" />
               <button class="btn btn-crimson" type="submit">Send me Chapter One</button>
             </form>
             <div class="formmsg" id="formmsg"></div>

@@ -50,6 +50,20 @@ export async function getProducts() {
   } catch (e) { console.warn('getProducts failed:', e); return []; }
 }
 
+// Ask Wix for a resized copy (originals are 1–8 MB PNGs). Browsers that support it get AVIF.
+const isWixOriginal = (u) => /^https:\/\/static\.wixstatic\.com\/media\/[^/]+$/.test(u || '');
+export function sized(u, w, h) {
+  return isWixOriginal(u) ? `${u}/v1/fill/w_${w},h_${h},al_c,q_80,enc_avif,quality_auto/image.png` : u;
+}
+// Scale to a width without cropping (images inside a post).
+export function fitted(u, w) {
+  return isWixOriginal(u) ? `${u}/v1/fit/w_${w},h_${w * 2},q_80,enc_avif,quality_auto/image.png` : u;
+}
+// Social-preview size; plain JPEG because link-preview bots don't all read AVIF.
+export function shareImage(u) {
+  return isWixOriginal(u) ? `${u}/v1/fill/w_1200,h_630,al_c,q_80,enc_jpg/share.jpg` : u;
+}
+
 export function coverUrl(p) {
   const img = p && p.media && p.media.wixMedia && p.media.wixMedia.image;
   if (img && img.url) return img.url;

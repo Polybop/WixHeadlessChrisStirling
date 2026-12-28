@@ -1,0 +1,5 @@
+# Old Wix addresses and easy-to-guess ones
+/post/* /blog/:splat 301
+/product-page/* /books 302
+/newsletter /chapter-one 302
+/book /books 302

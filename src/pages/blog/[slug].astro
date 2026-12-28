@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getPostsFull, coverUrl } from '../../lib/wix.mjs';
+import { getPostsFull, coverUrl, fitted, shareImage } from '../../lib/wix.mjs';
 import { renderRicos } from '../../lib/ricos.mjs';
 
 export async function getStaticPaths() {
@@ -25,13 +25,14 @@ const articleLd = {
   "description": desc
 };
 ---
-<Base title={post.title + " | Chris Stirling"} description={desc} image={cover || undefined}>
+<Base title={post.title + " | Chris Stirling"} description={desc} image={shareImage(cover) || undefined}>
   <style>
     .article{max-width:740px;margin:0 auto;padding:30px 28px 10px}
     .article .cover{width:100%;border-radius:14px;margin:18px 0 26px;display:block;box-shadow:0 16px 40px rgba(20,40,55,.16)}
     .article .meta{color:var(--brass);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
     .article h1{font-size:40px;margin-bottom:8px}
-    .article .content{color:#27343C;font-size:18px;line-height:1.8}
+    @media(max-width:760px){.article{padding:20px 20px 10px}.article h1{font-size:30px}}
+    .article .content{overflow-wrap:break-word;color:#27343C;font-size:18px;line-height:1.8}
     .article .content p{margin:0 0 20px}
     .article .content h2{font-family:var(--serif);font-size:27px;margin:32px 0 12px;color:var(--ink)}
     .article .content h3{font-family:var(--serif);font-size:21px;margin:26px 0 10px;color:var(--ink)}
@@ -46,7 +47,7 @@ const articleLd = {
   <article class="article">
     <div class="meta">{date}</div>
     <h1>{post.title}</h1>
-    {cover && <img class="cover" src={cover} alt="" />}
+    {cover && <img class="cover" src={fitted(cover, 1200)} alt="" />}
     <div class="content" set:html={bodyHtml} />
     <div class="cta">
       <h3>Keep reading the saga</h3>

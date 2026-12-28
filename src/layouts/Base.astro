@@ -2,7 +2,7 @@
 const {
   title = "Chris Stirling | Golden Age of Piracy Historical Fiction",
   description = "Historical fiction by Chris Stirling — the Crimson Cross series, set in the Golden Age of Piracy.",
-  image = "https://static.wixstatic.com/media/5609ea_65bb8f67ff414550b698bf2dcfbd0324~mv2.png/v1/fill/w_1200,h_630,al_c,q_85,enc_auto/cover.png",
+  image = "https://static.wixstatic.com/media/5609ea_65bb8f67ff414550b698bf2dcfbd0324~mv2.png/v1/fill/w_1200,h_630,al_c,q_80,enc_jpg/cover.jpg",
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site || "https://www.chrisstirling.com").href;
 import SocialIcons from '../components/SocialIcons.astro';
@@ -85,7 +85,17 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
     footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:30px 28px;font-size:13.5px}
     .socials{display:flex;gap:18px}
     .socials a{color:#CFE0E6} .socials a:hover{color:#fff}
-    @media(max-width:760px){ .nav-links{display:none} h1{font-size:34px} }
+    .split{display:grid;grid-template-columns:var(--side,300px) minmax(0,1fr);gap:44px;align-items:start}
+    @media(max-width:820px){ .split{grid-template-columns:minmax(0,1fr);gap:28px} .split img{max-width:min(100%,260px)!important} }
+    @media(max-width:760px){
+      nav{flex-wrap:wrap;gap:6px 12px;padding:16px 20px 8px}
+      .brand{font-size:17px;letter-spacing:.12em;white-space:nowrap}
+      .nav-links{order:3;width:100%;justify-content:space-between;flex-wrap:wrap;gap:0 12px;font-size:15px}
+      .nav-links a{padding:9px 0}
+      .wrap{padding-left:20px;padding-right:20px}
+      .pagehead{padding-top:30px}
+      h1{font-size:34px}
+    }
   </style>
 </head>
 <body>
