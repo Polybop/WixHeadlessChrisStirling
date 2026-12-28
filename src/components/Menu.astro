@@ -1,0 +1,10 @@
+---
+const { button = true } = Astro.props;
+const here = Astro.url.pathname;
+const links = [['About','/about'],['Books','/books'],['Blog','/blog'],['Press','/press'],['Contact','/contact']];
+---
+<nav class="nav" aria-label="Main">
+  <a class="name" href="/">Chris Stirling</a>
+  <ul>{links.map(([t, u]) => <li><a href={u} aria-current={here.startsWith(u) ? 'page' : undefined}>{t}</a></li>)}</ul>
+  {button && <a class="btn small" href="/chapter-one">Free chapter</a>}
+</nav>

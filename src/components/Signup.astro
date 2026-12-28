@@ -1,0 +1,25 @@
+---
+// Chapter One sign-up: posts to /api/subscribe (MailerLite).
+---
+<form class="signup">
+  <input type="email" name="email" placeholder="you@email.com" aria-label="Email address" autocomplete="email" required />
+  <button class="btn" type="submit">Send me Chapter One</button>
+</form>
+<div class="msg" role="status"></div>
+<script>
+  document.querySelectorAll<HTMLFormElement>('.signup').forEach((form) => form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const msg = form.nextElementSibling as HTMLElement;
+    const btn = form.querySelector('button')!;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+    const failed = "That didn't go through. Please try again.";
+    btn.disabled = true;
+    msg.textContent = 'Sending…';
+    try {
+      const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+      msg.textContent = r.ok ? 'Chapter One is on its way. Check your inbox, and your spam folder too.' : failed;
+      if (r.ok) form.reset();
+    } catch { msg.textContent = failed; }
+    btn.disabled = false;
+  }));
+</script>

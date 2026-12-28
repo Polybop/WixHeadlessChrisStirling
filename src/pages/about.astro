@@ -1,27 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
-const headshot = "https://static.wixstatic.com/media/5609ea_eef3f98dbd2348fe86fcc3c394cbfff0~mv2.png/v1/fill/w_320,h_420,al_c,q_85,enc_auto/file.png";
+import Arrow from '../components/Arrow.astro';
+const headshot = "https://static.wixstatic.com/media/5609ea_eef3f98dbd2348fe86fcc3c394cbfff0~mv2.png/v1/fill/w_640,h_840,al_c,q_85,enc_auto/file.png";
 ---
 <Base title="About | Chris Stirling" description="Chris Stirling — historical-fiction author of the Crimson Cross series, set in the Golden Age of Piracy.">
+  <style>
+    .page{display:grid;grid-template-columns:320px minmax(0,1fr);gap:56px;align-items:start}
+    .note{justify-content:center;margin-top:26px}
+    .note :global(svg){width:52px;height:28px;transform:rotate(72deg)}
+    @media(max-width:900px){.page{grid-template-columns:minmax(0,1fr);gap:26px}.pic{display:flex;align-items:center;gap:20px}.pic .print{width:190px;flex:none}.note{margin:0}.note :global(svg){transform:none}}
+  </style>
   <main class="wrap">
-    <div class="pagehead">
-      <div class="eyebrow">The author</div>
-      <h1>Chris Stirling</h1>
-    </div>
-    <section class="pad split">
-      <img src={headshot} alt="Chris Stirling" style="width:300px;max-width:100%;border-radius:12px;display:block;" />
-      <div class="prose">
+    <div class="pagehead"><h1 class="chalk">Chris Stirling</h1></div>
+    <div class="page">
+      <div class="pic">
+        <div class="print tl"><img src={headshot} width="640" height="840" alt="Chris Stirling" /></div>
+        <div class="note" aria-hidden="true"><Arrow /><span class="chalk">me</span></div>
+      </div>
+      <div class="sheet"><div class="paper">
         <p>Chris Stirling traded the frozen prairies of Winnipeg for the warm, reef-ringed waters of Bermuda — and that's where his lifelong fascination with maritime history found its subject. Surrounded by coral forts and the ghosts of the age of sail, he started writing the stories that became the Crimson Cross series.</p>
         <p>A technology manager by day and an adventure storyteller by night, Chris brings systematic research and a deep love of human drama to his fiction. The Golden Age of Piracy, in his hands, isn't cutlasses and clichés — it's politics, brotherhood, and the thin, shifting line between pirate and patriot.</p>
         <p>Having recently returned to Calgary after years in Auckland with his wife and young son, Chris is happiest when he's planning his next historical deep dive — usually while chasing a toddler and keeping one eye on his beloved Winnipeg Jets.</p>
-      </div>
-    </section>
-    <section class="pad">
-      <div class="card" style="max-width:640px;">
-        <h3>Start with Chapter One</h3>
-        <p class="prose" style="margin-bottom:16px;">Read the opening of <em>Crimson Cross: Azure Waves</em> free, and get the occasional letter from the writing desk.</p>
-        <a class="btn btn-crimson" href="/chapter-one">Get the first chapter</a>
-      </div>
-    </section>
+        <h2>Start with Chapter One</h2>
+        <p>Read the opening of <em>Crimson Cross: Azure Waves</em> free, and get the occasional letter from the writing desk.</p>
+        <a class="btn" href="/chapter-one">Get the first chapter</a>
+      </div></div>
+    </div>
   </main>
 </Base>

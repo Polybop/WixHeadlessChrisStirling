@@ -27,34 +27,47 @@ const articleLd = {
 ---
 <Base title={post.title + " | Chris Stirling"} description={desc} image={shareImage(cover) || undefined}>
   <style>
-    .article{max-width:740px;margin:0 auto;padding:30px 28px 10px}
-    .article .cover{width:100%;border-radius:14px;margin:18px 0 26px;display:block;box-shadow:0 16px 40px rgba(20,40,55,.16)}
-    .article .meta{color:var(--brass);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
-    .article h1{font-size:40px;margin-bottom:8px}
-    @media(max-width:760px){.article{padding:20px 20px 10px}.article h1{font-size:30px}}
-    .article .content{overflow-wrap:break-word;color:#27343C;font-size:18px;line-height:1.8}
-    .article .content p{margin:0 0 20px}
-    .article .content h2{font-family:var(--serif);font-size:27px;margin:32px 0 12px;color:var(--ink)}
-    .article .content h3{font-family:var(--serif);font-size:21px;margin:26px 0 10px;color:var(--ink)}
-    .article .content ul,.article .content ol{margin:0 0 20px 22px}
-    .article .content li{margin:0 0 8px}
-    .article .content img{max-width:100%;border-radius:10px;margin:20px 0;display:block}
-    .article .content blockquote{border-left:3px solid var(--crimson);background:var(--surface);padding:14px 20px;border-radius:0 10px 10px 0;margin:0 0 20px;font-style:italic;color:#3A4A53}
-    .article .content a{color:var(--teal-d);text-decoration:underline}
-    .article .cta{margin:40px 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 10px 28px rgba(20,40,55,.07)}
+    .article{max-width:860px;margin:0 auto;padding:26px 32px 0}
+    .paper{padding:54px 78px 90px}
+    .date{font:italic 400 20px var(--fell);color:var(--ink-dim)}
+    h1{font-size:46px;margin:4px 0 26px}
+    .print{margin:0 0 34px}
+    .content{overflow-wrap:break-word}
+    .content :global(p),.content :global(li){font-size:19px;line-height:1.75;max-width:none}
+    .content :global(p){margin-bottom:20px}
+    .content :global(h2){font-size:32px;margin:38px 0 10px}
+    .content :global(h3){font-size:26px;margin:30px 0 8px}
+    .content :global(img){display:block;max-width:100%;height:auto;margin:26px 0;background:#F4F0E6;padding:8px;box-shadow:0 2px 3px rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.25)}
+    .content :global(blockquote){font:italic 400 24px/1.45 var(--fell);margin:28px 0;padding-left:1.4em}
+    .content :global(blockquote p){font:inherit;margin:0}
+    .end{border-top:2px solid var(--ink);margin-top:44px;padding-top:26px}
+    .end h2{font-size:29px;margin:0 0 6px}
+    .back{padding-top:34px;text-align:center}
+    @media(max-width:900px){
+      .article{padding:10px 12px 0}
+      .paper{padding:32px 24px 70px}
+      h1{font-size:33px;margin-bottom:20px}
+      .content :global(p),.content :global(li){font-size:18px;line-height:1.68}
+      .content :global(h2){font-size:27px} .content :global(h3){font-size:23px}
+      .content :global(blockquote){font-size:21px}
+    }
   </style>
 
-  <article class="article">
-    <div class="meta">{date}</div>
-    <h1>{post.title}</h1>
-    {cover && <img class="cover" src={fitted(cover, 1200)} alt="" />}
-    <div class="content" set:html={bodyHtml} />
-    <div class="cta">
-      <h3>Keep reading the saga</h3>
-      <p style="margin:6px 0 12px;color:#3A4A53;">Get the first chapter of Crimson Cross: Azure Waves free, plus the occasional letter from the writing desk.</p>
-      <a class="btn btn-crimson btn-sm" href="/chapter-one">Send me Chapter One</a>
+  <main>
+    <div class="article">
+      <article class="sheet"><div class="paper">
+        <div class="date">{date}</div>
+        <h1 class="fell">{post.title}</h1>
+        {cover && <div class="print"><img src={fitted(cover, 1200)} alt="" /></div>}
+        <div class="content" set:html={bodyHtml} />
+        <div class="end">
+          <h2>Keep reading the saga</h2>
+          <p>Get the first chapter of <em>Crimson Cross: Azure Waves</em> free, plus the occasional letter from the writing desk.</p>
+          <a class="btn" href="/chapter-one">Send me Chapter One</a>
+        </div>
+      </div></article>
+      <p class="back"><a class="link" href="/blog">All posts</a></p>
     </div>
-    <div style="margin:36px 0 0;"><a href="/blog" style="color:var(--teal-d);">← Back to the blog</a></div>
-  </article>
+  </main>
   <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
 </Base>
