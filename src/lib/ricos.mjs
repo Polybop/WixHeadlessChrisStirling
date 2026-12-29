@@ -4,8 +4,11 @@ import { fitted } from './wix.mjs';
 function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
+// Older posts hold a copy of the first Azure Waves cover; show the current one instead.
+const OLD_COVER = '5609ea_65bb8f67ff414550b698bf2dcfbd0324';
 function mediaUrl(src) {
   if (!src) return null;
+  if (String(src.url || src.id || '').includes(OLD_COVER)) return '/img/azure-waves-cover.jpg';
   if (src.url) return src.url;
   if (src.id) return 'https://static.wixstatic.com/media/' + String(src.id).replace(/^wix:image:\/\/v1\//, '').split('/')[0];
   return null;

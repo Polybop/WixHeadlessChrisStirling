@@ -4,7 +4,7 @@ import Menu from '../components/Menu.astro';
 import Signup from '../components/Signup.astro';
 import { getLatestVideo } from '../lib/youtube.mjs';
 import { getPosts, coverUrl, sized } from '../lib/wix.mjs';
-const cover = "https://www.chrisstirling.com/img/cover.jpg";
+const cover = "https://www.chrisstirling.com/img/azure-waves-cover.jpg";
 const headshot = "https://static.wixstatic.com/media/5609ea_eef3f98dbd2348fe86fcc3c394cbfff0~mv2.png/v1/fill/w_520,h_640,al_c,q_85,enc_auto/file.png";
 const video = await getLatestVideo();
 const recentPosts = (await getPosts()).slice(0, 3);
@@ -73,7 +73,7 @@ const bookLd = { "@context": "https://schema.org", "@type": "Book", "name": "Cri
           <p class="fine">Chapter One arrives as a PDF, plus the occasional letter from the writing desk. Unsubscribe any time.</p>
         </div>
       </div>
-      <div class="leanbox"><div class="lean"><a href="/books/azure-waves"><img class="cover" src="/img/cover.jpg" width="520" height="830" alt="Crimson Cross: Azure Waves, about the book" /></a></div></div>
+      <div class="leanbox"><div class="lean"><a href="/books/azure-waves"><img class="cover" src="/img/azure-waves-cover.jpg" width="800" height="1280" alt="Crimson Cross: Azure Waves, about the book" /></a></div></div>
     </div>
 
     {video && (
@@ -90,7 +90,7 @@ const bookLd = { "@context": "https://schema.org", "@type": "Book", "name": "Cri
       <h2 class="chalk">The books</h2>
       <div class="books">
         <a class="book" href="/books/azure-waves">
-          <img class="cover tl" src="/img/cover.jpg" width="520" height="830" alt="" loading="lazy" />
+          <img class="cover tl" src="/img/azure-waves-cover.jpg" width="800" height="1280" alt="" loading="lazy" />
           <div><h3 class="fell">Azure Waves</h3><p>Book one, set in the Caribbean, <span style="white-space:nowrap">1698–1700</span>. Written and now in revision.</p></div>
         </a>
         <a class="book" href="/books/bermuda-years">
