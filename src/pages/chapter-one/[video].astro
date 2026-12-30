@@ -1,0 +1,7 @@
+---
+// One Chapter One address per video, so visits and sign-ups show which video sent them.
+// New video: add its name here and in functions/api/subscribe.js.
+import ChapterOne from '../../components/ChapterOne.astro';
+export const getStaticPaths = () => ['blackbeard', 'cabin', 'sloop'].map((video) => ({ params: { video } }));
+---
+<ChapterOne />

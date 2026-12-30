@@ -6,5 +6,6 @@ import sitemap from '@astrojs/sitemap';
 // the next deploy (trigger a Cloudflare deploy hook from the blog pipeline).
 export default defineConfig({
   site: 'https://www.chrisstirling.com',
-  integrations: [sitemap()],
+  // The per-video Chapter One addresses are copies of /chapter-one, so they stay out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !/\/chapter-one\/.+/.test(page) })],
 });

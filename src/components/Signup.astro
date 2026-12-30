@@ -16,7 +16,7 @@
     btn.disabled = true;
     msg.textContent = 'Sending…';
     try {
-      const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+      const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, video: location.pathname.match(/^\/chapter-one\/([a-z0-9-]+)/)?.[1] }) });
       msg.textContent = r.ok ? 'Chapter One is on its way. Check your inbox, and your spam folder too.' : failed;
       if (r.ok) form.reset();
     } catch { msg.textContent = failed; }

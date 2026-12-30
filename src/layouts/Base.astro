@@ -5,8 +5,9 @@ const {
   image = "https://www.chrisstirling.com/img/share.jpg",
   bare = false, // no menu or footer (Chapter One landing page)
   hero = false, // the page draws its own header (homepage)
+  canonicalPath = Astro.url.pathname, // set when several addresses show the same page
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site || "https://www.chrisstirling.com").href;
+const canonical = new URL(canonicalPath, Astro.site || "https://www.chrisstirling.com").href;
 import SocialIcons from '../components/SocialIcons.astro';
 import Menu from '../components/Menu.astro';
 import '../styles/site.css';

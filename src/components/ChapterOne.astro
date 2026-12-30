@@ -1,0 +1,71 @@
+---
+// Landing page for the videos and social posts. One goal: email sign-up -> MailerLite -> Chapter One PDF.
+// `bare` leaves out the menu and footer so there is nothing else to click.
+// Used by /chapter-one and by one address per video (see pages/chapter-one/[video].astro).
+import Base from '../layouts/Base.astro';
+import Signup from './Signup.astro';
+import Arrow from './Arrow.astro';
+const bookLd = { "@context": "https://schema.org", "@type": "Book", "name": "Crimson Cross: Azure Waves", "author": { "@type": "Person", "name": "Chris Stirling" }, "url": "https://www.chrisstirling.com/books/azure-waves", "image": "https://www.chrisstirling.com/img/azure-waves-cover.jpg" };
+---
+<Base bare canonicalPath="/chapter-one/" title="Read Chapter One Free — Crimson Cross: Azure Waves | Chris Stirling" description="Get the first chapter of Crimson Cross: Azure Waves free as a PDF. Charleston burns, a family falls, and Samuel Drayton is cast into the lawless waters of the Caribbean.">
+  <style>
+    main{max-width:1060px;margin:0 auto;padding:26px 32px 50px}
+    .top{display:grid;grid-template-columns:320px minmax(0,1fr);gap:76px;align-items:center;padding:34px 0 54px}
+    .tilt{transform:rotate(-4deg)}
+    h1{margin-bottom:20px}
+    .note{margin:0 0 22px -52px}
+    .blurb{margin-bottom:22px}
+    .sheet{max-width:760px;margin:0 auto;transform:rotate(.7deg)}
+    .paper{padding:56px 84px 74px}
+    .paper h2{font-size:32px;text-align:center;margin:0 0 6px}
+    .paper .ch{font:italic 400 20px var(--fell);text-align:center;margin-bottom:28px}
+    .paper p{font:400 21px/1.55 var(--fell);text-indent:1.4em;margin:0;max-width:none}
+    .paper p.first{text-indent:0}
+    .after{text-align:center;padding:34px 0 20px}
+    .after svg{display:block;width:34px;height:58px;margin:0 auto 8px}
+    .after a{font-size:42px;display:inline-block;text-decoration:none}
+    .browse{text-align:center;font-size:16px;color:var(--chalk-dim)}
+    @media(max-width:900px){
+      main{padding:16px 20px 40px}
+      .top{grid-template-columns:118px minmax(0,1fr);gap:18px 22px;padding:20px 0 40px}
+      .right{display:contents}
+      .rest{grid-column:1/-1}
+      h1.chalk{font-size:54px;margin:0}
+      .note{margin:0 0 12px}
+      .note :global(svg){width:44px;height:24px;transform:rotate(68deg)}
+      .paper{padding:36px 28px 58px}
+      .paper p{font-size:19px}
+      .paper h2{font-size:27px}
+      .sheet{margin:0 -6px}
+      .after a{font-size:36px}
+    }
+  </style>
+  <main id="top">
+    <a class="name" href="/">Chris Stirling</a>
+    <div class="top">
+      <div class="tilt"><img class="cover" src="/img/azure-waves-cover.jpg" width="800" height="1280" alt="Crimson Cross: Azure Waves book cover" /></div>
+      <div class="right">
+        <h1 class="chalk">Read Chapter One free</h1>
+        <div class="rest">
+          <div class="note"><Arrow /><span class="chalk">my novel</span></div>
+          <p class="blurb">Charles Town burns, a family falls, and Samuel Drayton is cast into the lawless waters of the Caribbean, where the line between pirate and patriot is thinner than he ever imagined.</p>
+          <Signup />
+          <p class="fine">It arrives as a PDF, plus the occasional letter from the writing desk. Unsubscribe any time.</p>
+        </div>
+      </div>
+    </div>
+    <article class="sheet"><div class="paper">
+      <h2>The Fall of Charles Town</h2><div class="ch">Chapter 1</div>
+      <p class="first">The thunder of cannon fire shattered Samuel Drayton’s sleep.</p>
+      <p>He bolted upright in bed, heart hammering against his ribs, the echo of the blast still rolling across the Carolina morning. For one confused moment he thought it might be a dream, or perhaps a ship’s salute in the harbor, some visiting dignitary his father had mentioned.</p>
+      <p>Then came the second volley, and the screams.</p>
+      <p>Samuel threw off his covers and crossed to the window, his bare feet cold on the wooden floor.</p>
+    </div></article>
+    <div class="after">
+      <svg viewBox="0 0 34 58" aria-hidden="true"><path class="draw" pathLength="1" d="M18 54 C12 38 22 24 16 6"/><path class="draw" pathLength="1" d="M5 18 L16 5 L29 16"/></svg>
+      <a class="chalk" href="#top">Get the rest of the chapter</a>
+    </div>
+    <p class="browse"><a href="/">Visit the full site</a></p>
+  </main>
+  <script type="application/ld+json" set:html={JSON.stringify(bookLd)} />
+</Base>
