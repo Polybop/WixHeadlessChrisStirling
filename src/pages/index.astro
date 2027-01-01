@@ -21,6 +21,12 @@ const bookLd = { "@context": "https://schema.org", "@type": "Book", "name": "Cri
     .sea{isolation:isolate}
     .sea video{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;transition:opacity .6s ease}
     .sea video.on{opacity:1}
+    .still{position:absolute;left:12px;bottom:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(14,17,24,.6);color:#fff;display:grid;place-items:center;cursor:pointer}
+    .still[hidden]{display:none}
+    .still:hover{background:#0E1118}
+    .still svg{width:16px;height:16px}
+    .still .go,.still.off .stop{display:none}
+    .still.off .go{display:block}
     .rail{position:relative;height:24px;background:linear-gradient(#5A4A3D 0 2px,#3A2F28 3px 11px,#1C1715 12px 17px,#2A231F 18px);box-shadow:0 10px 26px rgba(0,0,0,.75)}
     .deck{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:72px;padding-bottom:30px}
     .words{padding-top:34px}
@@ -66,7 +72,7 @@ const bookLd = { "@context": "https://schema.org", "@type": "Book", "name": "Cri
     }
   </style>
 
-  <header class="sea"><video id="harbour" data-src="/img/harbour-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><Menu button={false} /></header>
+  <header class="sea"><video id="harbour" data-src="/img/harbour-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><Menu button={false} /><button class="still" id="still" type="button" aria-label="Pause background motion" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="stop" d="M5 3h5v18H5zM14 3h5v18h-5z" /><path class="go" d="M6 2 22 12 6 22z" /></svg></button></header>
   <div class="rail"></div>
   <main>
     <div class="deck wrap">
@@ -145,16 +151,25 @@ const bookLd = { "@context": "https://schema.org", "@type": "Book", "name": "Cri
     const wide = matchMedia('(min-width: 901px)');
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const saving = (navigator as any).connection?.saveData;
+    const still = document.querySelector<HTMLButtonElement>('#still');
+    let paused = false; // the visitor's own choice, kept for their next visit
+    try { paused = localStorage.getItem('harbour') === 'paused'; } catch {}
     const sail = () => {
-      if (!harbour) return;
-      if (!wide.matches || calm.matches || saving) {
-        harbour.pause();
-        harbour.classList.remove('on');
-        return;
-      }
+      if (!harbour || !still) return;
+      const allowed = wide.matches && !calm.matches && !saving;
+      still.hidden = !allowed;
+      still.classList.toggle('off', paused);
+      still.setAttribute('aria-label', paused ? 'Play background motion' : 'Pause background motion');
+      if (!allowed) harbour.classList.remove('on');
+      if (!allowed || paused) { harbour.pause(); return; }
       if (!harbour.src) harbour.src = harbour.dataset.src!;
       harbour.play().then(() => harbour.classList.add('on')).catch(() => {});
     };
+    still?.addEventListener('click', () => {
+      paused = !paused;
+      try { localStorage.setItem('harbour', paused ? 'paused' : 'playing'); } catch {}
+      sail();
+    });
     const start = () => {
       sail();
       wide.addEventListener('change', sail);
