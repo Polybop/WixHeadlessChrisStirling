@@ -8,7 +8,7 @@ const ML = 'https://connect.mailerlite.com/api';
 
 // Videos with their own Chapter One address. Sign-ups also join a group named "Video: <name>".
 // Keep in step with src/pages/chapter-one/[video].astro.
-const VIDEOS = ['blackbeard', 'cabin', 'sloop'];
+const VIDEOS = ['blackbeard', 'cabin', 'sloop', 'galley', 'cannon'];
 
 export async function onRequestPost(context) {
   const { request, env } = context;
