@@ -17,6 +17,10 @@ const bookLd = { "@context": "https://schema.org", "@type": "Book", "name": "Cri
   <style>
     .sea{position:relative;height:clamp(300px,50vh,480px);background:url(/img/harbour.jpg) 50% 62%/cover}
     .sea::before{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(rgba(14,17,24,.72),rgba(14,17,24,0))}
+    /* The moving harbour sits over the still one and under the menu shading. */
+    .sea{isolation:isolate}
+    .sea video{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;transition:opacity .6s ease}
+    .sea video.on{opacity:1}
     .rail{position:relative;height:24px;background:linear-gradient(#5A4A3D 0 2px,#3A2F28 3px 11px,#1C1715 12px 17px,#2A231F 18px);box-shadow:0 10px 26px rgba(0,0,0,.75)}
     .deck{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:72px;padding-bottom:30px}
     .words{padding-top:34px}
@@ -41,6 +45,7 @@ const bookLd = { "@context": "https://schema.org", "@type": "Book", "name": "Cri
     .book .cover{transition:transform .2s ease}
     @media(max-width:900px){
       .sea{height:212px;background-position:44% 58%}
+      .sea video{display:none}
       .sea::before{height:150px;background:linear-gradient(rgba(14,17,24,.82) 45%,rgba(14,17,24,0))}
       .rail{height:18px}
       .deck{grid-template-columns:minmax(0,1fr) 116px;gap:0 16px;padding-bottom:10px}
@@ -61,7 +66,7 @@ const bookLd = { "@context": "https://schema.org", "@type": "Book", "name": "Cri
     }
   </style>
 
-  <header class="sea"><Menu button={false} /></header>
+  <header class="sea"><video id="harbour" data-src="/img/harbour-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><Menu button={false} /></header>
   <div class="rail"></div>
   <main>
     <div class="deck wrap">
@@ -134,6 +139,30 @@ const bookLd = { "@context": "https://schema.org", "@type": "Book", "name": "Cri
   <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(bookLd)} />
 
+  <script>
+    // Phones, reduced-motion and data-saver visitors keep the still picture and never download the clip.
+    const harbour = document.querySelector<HTMLVideoElement>('#harbour');
+    const wide = matchMedia('(min-width: 901px)');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const saving = (navigator as any).connection?.saveData;
+    const sail = () => {
+      if (!harbour) return;
+      if (!wide.matches || calm.matches || saving) {
+        harbour.pause();
+        harbour.classList.remove('on');
+        return;
+      }
+      if (!harbour.src) harbour.src = harbour.dataset.src!;
+      harbour.play().then(() => harbour.classList.add('on')).catch(() => {});
+    };
+    const start = () => {
+      sail();
+      wide.addEventListener('change', sail);
+      calm.addEventListener('change', sail);
+    };
+    // Wait for the rest of the page, so the clip never slows it down.
+    if (document.readyState === 'complete') start(); else addEventListener('load', start);
+  </script>
   <script>
     const watch = document.getElementById('watch');
     watch?.addEventListener('click', () => {
